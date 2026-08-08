@@ -1,0 +1,104 @@
+{
+  "skills": [
+    {
+      "id": "[Harvest-SubAgent] OKKI CRM 深度背调执行",
+      "name": "[Harvest-SubAgent] OKKI CRM 深度背调执行",
+      "version": "",
+      "enabled": true,
+      "kind": "directory",
+      "entryName": "crm\\okki-crm-background-check",
+      "description": "在 Windows 环境下通过 CLI 脚本执行 OKKI CRM 深度背调任务。涵盖 PowerShell/ CMD JSON 参数转义陷阱的规避方案，以及 PAT Token 缺失时的 OAuth 登录与状态检查流程。适用于需要获取客户背景信息但面临命令行解析错误或认证阻塞的场景。",
+      "installPath": "C:\\Users\\Administrator\\.accio\\accounts\\1778946028_971001\\agents\\MID-82946028U1785750-C710AA-3972-32A786\\agent-core\\skills\\crm\\okki-crm-background-check"
+    },
+    {
+      "id": "[Harvest-SubAgent] OKKI CRM 后台批量抓取沟通记录",
+      "name": "[Harvest-SubAgent] OKKI CRM 后台批量抓取沟通记录",
+      "version": "",
+      "enabled": true,
+      "kind": "directory",
+      "entryName": "crm\\okki-crm-batch-fetch-bg",
+      "description": "针对 OKKI CRM 中 browser_console 执行长耗时异步脚本（如批量 API 请求）导致 20 秒超时的问题，采用注入后台脚本至 window 变量并轮询读取结果的方案。适用于需要一次性获取大量邮件或 WhatsApp 详情的场景。",
+      "installPath": "C:\\Users\\Administrator\\.accio\\accounts\\1778946028_971001\\agents\\MID-82946028U1785750-C710AA-3972-32A786\\agent-core\\skills\\crm\\okki-crm-batch-fetch-bg"
+    },
+    {
+      "id": "[Harvest-SubAgent] OKKI CRM 客户搜索 API 调用",
+      "name": "[Harvest-SubAgent] OKKI CRM 客户搜索 API 调用",
+      "version": "",
+      "enabled": true,
+      "kind": "directory",
+      "entryName": "crm\\okki-crm-search-api",
+      "description": "通过浏览器控制台直接调用 OKKI CRM 内部搜索接口获取客户列表。解决异步 fetch 结果被吞、需使用同步 XHR 以及必须携带特定 form-urlencoded 参数的问题。适用于需要快速精准获取 company_id 或验证客户存在的场景。",
+      "installPath": "C:\\Users\\Administrator\\.accio\\accounts\\1778946028_971001\\agents\\MID-82946028U1785750-C710AA-3972-32A786\\agent-core\\skills\\crm\\okki-crm-search-api"
+    },
+    {
+      "id": "[Harvest-SubAgent] OKKI CRM客户沟通记录抓取",
+      "name": "[Harvest-SubAgent] OKKI CRM客户沟通记录抓取",
+      "version": "",
+      "enabled": true,
+      "kind": "directory",
+      "entryName": "crm\\okki-crm-trail-fetch",
+      "description": "在浏览器控制台通过同步XHR批量抓取指定客户的邮件和WhatsApp沟通记录。解决stat_info=1遗漏WhatsApp记录的陷阱，处理WhatsApp消息分页抓取（pageSize限制），并包含会话去重与多媒体解析逻辑。",
+      "installPath": "C:\\Users\\Administrator\\.accio\\accounts\\1778946028_971001\\agents\\MID-82946028U1785750-C710AA-3972-32A786\\agent-core\\skills\\crm\\okki-crm-trail-fetch"
+    },
+    {
+      "id": "[Harvest-SubAgent] OKKI CRM客户跟进邮件生成",
+      "name": "[Harvest-SubAgent] OKKI CRM客户跟进邮件生成",
+      "version": "",
+      "enabled": true,
+      "kind": "directory",
+      "entryName": "crm\\okki-customer-followup",
+      "description": "在OKKI CRM中搜索指定客户，分析历史沟通记录（特别是往来邮件），基于上下文生成英文跟进草稿并停留在编辑界面。适用于需要人工审核后发送的复杂跟进场景。",
+      "installPath": "C:\\Users\\Administrator\\.accio\\accounts\\1778946028_971001\\agents\\MID-82946028U1785750-C710AA-3972-32A786\\agent-core\\skills\\crm\\okki-customer-followup"
+    },
+    {
+      "id": "[Harvest-SubAgent] OKKI CRM邮件批量提取",
+      "name": "[Harvest-SubAgent] OKKI CRM邮件批量提取",
+      "version": "",
+      "enabled": true,
+      "kind": "directory",
+      "entryName": "crm\\okki-email-batch-extract",
+      "description": "在OKKI CRM客户详情页中，通过直接调用内部API批量获取往来邮件的完整正文、元数据及附件信息。适用于需要高效导出大量邮件内容而避免逐页点击的场景。",
+      "installPath": "C:\\Users\\Administrator\\.accio\\accounts\\1778946028_971001\\agents\\MID-82946028U1785750-C710AA-3972-32A786\\agent-core\\skills\\crm\\okki-email-batch-extract"
+    },
+    {
+      "id": "customer-analysis-editemail",
+      "name": "customer-analysis-editemail",
+      "version": "",
+      "enabled": true,
+      "kind": "directory",
+      "entryName": "customer-analysis-editemail",
+      "description": "本智能体核心标准流程。用户提供客户名称 → 浏览器自动搜索CRM →\nAPI批量抓取30次最近沟通记录（邮件+WhatsApp） → 深度背调（九层穿透） →\n结合沟通记录+背调结果生成全面客户画像与行动建议 → 英文跟进草稿 → 填入CRM。\n触发：任何涉及\"查看客户沟通并跟进\"、\"分析某客户\"、\"写跟进邮件\"、\"沟通复盘\"、\"客户背调\"的请求。\n适用于所有OKKI CRM客户。可分享复用。",
+      "installPath": "C:\\Users\\Administrator\\.accio\\accounts\\1778946028_971001\\agents\\MID-82946028U1785750-C710AA-3972-32A786\\agent-core\\skills\\customer-analysis-editemail"
+    },
+    {
+      "id": "customer-conversation-catch-300",
+      "name": "customer-conversation-catch-300",
+      "version": "",
+      "enabled": true,
+      "kind": "directory",
+      "entryName": "customer-conversation-catch-300",
+      "description": "OKKI CRM客户历史沟通记录批量抓取。在浏览器内用同步XHR一次性抓取：\n邮件最多30封 + WhatsApp最多300条（翻页）。\n触发：任何需要\"抓取客户沟通记录\"、\"读取邮件\"、\"读取WhatsApp\"、\n\"抓取沟通历史\"、\"批量提取邮件内容\"的请求。\n是 customer-analysis-editemail 的阶段一独立模块，也可单独调用。\n前提：浏览器已登录OKKI CRM。",
+      "installPath": "C:\\Users\\Administrator\\.accio\\accounts\\1778946028_971001\\agents\\MID-82946028U1785750-C710AA-3972-32A786\\agent-core\\skills\\customer-conversation-catch-300"
+    },
+    {
+      "id": "okki-crm-email-reader",
+      "name": "okki-crm-email-reader",
+      "version": "",
+      "enabled": true,
+      "kind": "directory",
+      "entryName": "okki-crm-email-reader",
+      "description": "从OKKI CRM中高效批量读取指定客户的最近30封往来邮件完整正文。\n当用户要求\"查看客户邮件\"、\"读取邮件内容\"、\"分析邮件沟通\"、\"邮件复盘\"、\"撰写跟进邮件前准备\"时触发。\n核心策略：点开一封邮件发现API接口 → 浏览器console批量XHR抓取 → 杜绝逐封点击的低效做法。\n仅负责数据获取，不包含后续的邮件分析与草稿撰写。",
+      "installPath": "C:\\Users\\Administrator\\.accio\\accounts\\1778946028_971001\\agents\\MID-82946028U1785750-C710AA-3972-32A786\\agent-core\\skills\\okki-crm-email-reader"
+    },
+    {
+      "id": "27_self-improvement",
+      "name": "self-improvement",
+      "version": "0.0.87",
+      "enabled": true,
+      "kind": "directory",
+      "entryName": "self-improvement",
+      "description": "Captures learnings, errors, corrections, and self-reflections into daily diary for continuous improvement. Use when: (1) A command or operation fails unexpectedly, (2) User corrects you, (3) User requests a capability that doesn't exist, (4) An external API or tool fails, (5) Knowledge is outdated or incorrect, (6) A better approach is discovered, (7) You complete significant work and want to evaluate quality. Also review diary before major tasks.",
+      "installPath": "C:\\Users\\Administrator\\.accio\\accounts\\1778946028_971001\\agents\\MID-82946028U1785750-C710AA-3972-32A786\\agent-core\\skills\\self-improvement"
+    }
+  ]
+}
