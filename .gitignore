@@ -39,3 +39,11 @@ Thumbs.db
 # Output
 output/
 tmp/
+
+# Personal / private files (not for sharing)
+MEMORY.md
+USER.md
+diary/
+
+# Backup archives
+*.zip
